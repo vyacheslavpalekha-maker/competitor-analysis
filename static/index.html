@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мониторинг конкурентов</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__icon">📊</span>
+        <div>
+          <h1>Мониторинг конкурентов</h1>
+          <p class="header__subtitle">Мультимодальный AI-ассистент для анализа конкурентов</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="tabs">
+        <button class="tab tab--active" data-tab="text">Текст</button>
+        <button class="tab" data-tab="image">Изображение</button>
+        <button class="tab" data-tab="url">URL (демо)</button>
+        <button class="tab" data-tab="history">История</button>
+      </section>
+
+      <div class="panels">
+        <!-- Text panel -->
+        <section class="panel panel--active" id="panel-text">
+          <label class="field">
+            <span class="field__label">Текст конкурента</span>
+            <textarea
+              id="text-input"
+              rows="8"
+              placeholder="Вставьте рекламный текст, описание продукта, слоган или контент с сайта конкурента..."
+            ></textarea>
+          </label>
+          <button class="btn btn--primary" id="btn-analyze-text">
+            <span class="btn__text">Проанализировать текст</span>
+            <span class="btn__loader hidden"></span>
+          </button>
+        </section>
+
+        <!-- Image panel -->
+        <section class="panel" id="panel-image">
+          <label class="field">
+            <span class="field__label">Изображение конкурента</span>
+            <div class="upload-zone" id="upload-zone">
+              <input type="file" id="image-input" accept="image/*" hidden>
+              <div class="upload-zone__content">
+                <span class="upload-zone__icon">🖼️</span>
+                <p>Перетащите изображение или <button type="button" class="link-btn" id="browse-btn">выберите файл</button></p>
+                <p class="upload-zone__hint">Баннер, скриншот сайта, упаковка товара</p>
+              </div>
+              <img id="image-preview" class="upload-zone__preview hidden" alt="Превью">
+            </div>
+          </label>
+          <button class="btn btn--primary" id="btn-analyze-image" disabled>
+            <span class="btn__text">Проанализировать изображение</span>
+            <span class="btn__loader hidden"></span>
+          </button>
+        </section>
+
+        <!-- URL panel -->
+        <section class="panel" id="panel-url">
+          <label class="field">
+            <span class="field__label">URL страницы конкурента</span>
+            <input
+              type="url"
+              id="url-input"
+              placeholder="https://example.com"
+            >
+          </label>
+          <button class="btn btn--primary" id="btn-parse-url">
+            <span class="btn__text">Открыть в Chrome и проанализировать</span>
+            <span class="btn__loader hidden"></span>
+          </button>
+        </section>
+
+        <!-- History panel -->
+        <section class="panel" id="panel-history">
+          <div class="history-header">
+            <h2>Последние запросы</h2>
+            <button class="btn btn--ghost" id="btn-refresh-history">Обновить</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <p class="empty-state">История пуста</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="results" id="results">
+        <div class="results__placeholder">
+          <span class="results__icon">✨</span>
+          <p>Результаты анализа появятся здесь</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by OpenAI · FastAPI MVP</p>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
